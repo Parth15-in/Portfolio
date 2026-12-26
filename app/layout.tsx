@@ -27,7 +27,7 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Parth's Portfolio",
   description:
-    "Professional portfolio of Parth Patel — Full Stack AI Engineer with expertise in React.js, Next.js, Node.js, MongoDB, and AI integration. Open to software engineering opportunities.",
+    "Professional portfolio of Parth Patel — Software Engineer with expertise in React.js, Next.js, Node.js, MongoDB, and AI integration. Open to software engineering opportunities.",
   keywords: [
     "Full Stack Developer",
     "AI Engineer",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Parth's Portfolio",
     description:
-      "Full Stack AI Engineer with hands-on experience building scalable web applications using React.js, Next.js, Node.js, and MongoDB.",
+      "Software Engineer with hands-on experience building scalable web applications using React.js, Next.js, Node.js, and MongoDB.",
     type: "website",
     locale: "en_IN",
     siteName: "Parth Patel Portfolio",
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Parth's Portfolio",
     description:
-      "Full Stack AI Engineer | React.js, Next.js, Node.js, MongoDB, AI Integration",
+      "Software Engineer | React.js, Next.js, Node.js, MongoDB, AI Integration",
   },
   robots: { index: true, follow: true },
 };

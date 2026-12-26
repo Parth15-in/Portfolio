@@ -102,7 +102,7 @@ export default function HeroSection() {
             className="text-base sm:text-lg md:text-xl lg:text-2xl font-extrabold tracking-[0.18em] uppercase text-black"
             style={{ fontFamily: "var(--font-heading), 'Space Grotesk', sans-serif" }}
           >
-            FULL STACK AI ENGINEER
+            SOFTWARE ENGINEER
           </h2>
         </motion.div>
 
@@ -173,7 +173,7 @@ export default function HeroSection() {
                 <div className="relative w-full h-full rounded-full overflow-hidden bg-white border border-slate-100 shadow-inner">
                   <Image
                     src="/parth-profile.jpg"
-                    alt="Parth Patel - Full Stack AI Engineer"
+                    alt="Parth Patel - Software Engineer"
                     fill
                     priority
                     sizes="(max-width: 768px) 80vw, 290px"
@@ -304,7 +304,7 @@ export default function HeroSection() {
               className="text-base leading-relaxed text-slate-600"
               style={{ maxWidth: 520 }}
             >
-              I&apos;m a Full Stack AI Engineer who enjoys building scalable web
+              I&apos;m a Software Engineer who enjoys building scalable web
               applications, developing reliable backend systems, and integrating AI
               into practical software products.
             </motion.p>
