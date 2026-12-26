@@ -49,7 +49,7 @@ async function AdminEntry() {
           <h1 className="text-lg font-bold mb-2" style={{ color: "#B91C1C" }}>
             Admin Storage Configuration Error
           </h1>
-          <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+          <p className="text-sm leading-relaxed break-words" style={{ color: "var(--muted)" }}>
             {configError}
           </p>
         </div>

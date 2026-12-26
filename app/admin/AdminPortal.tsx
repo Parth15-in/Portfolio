@@ -335,7 +335,7 @@ export default function AdminPortal({
   if (!isConfigured || !isAuthenticated) {
     return (
       <div
-        className="min-h-screen relative flex flex-col items-center justify-center px-4 py-12 overflow-hidden"
+        className="min-h-screen relative flex flex-col items-center justify-center px-4 py-8 sm:py-12 overflow-x-hidden overflow-y-auto"
         style={{ background: "var(--bg)" }}
       >
         {/* Subtle dot grid */}
@@ -388,7 +388,7 @@ export default function AdminPortal({
           </div>
 
           <div
-            className="rounded-2xl p-7 sm:p-8"
+            className="rounded-2xl p-5 sm:p-8"
             style={{
               background: "var(--card)",
               border: "1px solid var(--line)",
@@ -457,7 +457,7 @@ export default function AdminPortal({
                       value={setupId}
                       onChange={(e) => setSetupId(e.target.value)}
                       placeholder="e.g. parth-admin"
-                      className="w-full rounded-xl px-3.5 py-2.5 text-sm outline-none transition-all focus:ring-2 focus:ring-blue-500/30"
+                      className="w-full rounded-xl px-3.5 py-3 sm:py-2.5 text-base sm:text-sm outline-none transition-all focus:ring-2 focus:ring-blue-500/30"
                       style={{
                         background: "var(--bg)",
                         border: "1px solid var(--line)",
@@ -484,7 +484,7 @@ export default function AdminPortal({
                         value={setupPassword}
                         onChange={(e) => setSetupPassword(e.target.value)}
                         placeholder="At least 8 characters"
-                        className="w-full rounded-xl px-3.5 py-2.5 pr-10 text-sm outline-none transition-all focus:ring-2 focus:ring-blue-500/30"
+                        className="w-full rounded-xl px-3.5 py-3 sm:py-2.5 pr-12 text-base sm:text-sm outline-none transition-all focus:ring-2 focus:ring-blue-500/30"
                         style={{
                           background: "var(--bg)",
                           border: "1px solid var(--line)",
@@ -494,10 +494,10 @@ export default function AdminPortal({
                       <button
                         type="button"
                         onClick={() => setShowSetupPassword((v) => !v)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                        className="absolute right-1.5 top-1/2 -translate-y-1/2 p-2 rounded-lg text-slate-400 hover:text-slate-700"
                         aria-label={showSetupPassword ? "Hide password" : "Show password"}
                       >
-                        {showSetupPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                        {showSetupPassword ? <EyeOff size={17} /> : <Eye size={17} />}
                       </button>
                     </div>
                   </div>
@@ -519,7 +519,7 @@ export default function AdminPortal({
                       value={setupConfirmPassword}
                       onChange={(e) => setSetupConfirmPassword(e.target.value)}
                       placeholder="Re-enter your password"
-                      className="w-full rounded-xl px-3.5 py-2.5 text-sm outline-none transition-all focus:ring-2 focus:ring-blue-500/30"
+                      className="w-full rounded-xl px-3.5 py-3 sm:py-2.5 text-base sm:text-sm outline-none transition-all focus:ring-2 focus:ring-blue-500/30"
                       style={{
                         background: "var(--bg)",
                         border: "1px solid var(--line)",
@@ -623,7 +623,7 @@ export default function AdminPortal({
                       value={loginId}
                       onChange={(e) => setLoginId(e.target.value)}
                       placeholder="Enter your Login ID"
-                      className="w-full rounded-xl px-3.5 py-2.5 text-sm outline-none transition-all focus:ring-2 focus:ring-blue-500/30"
+                      className="w-full rounded-xl px-3.5 py-3 sm:py-2.5 text-base sm:text-sm outline-none transition-all focus:ring-2 focus:ring-blue-500/30"
                       style={{
                         background: "var(--bg)",
                         border: "1px solid var(--line)",
@@ -649,7 +649,7 @@ export default function AdminPortal({
                         value={loginPassword}
                         onChange={(e) => setLoginPassword(e.target.value)}
                         placeholder="Enter your password"
-                        className="w-full rounded-xl px-3.5 py-2.5 pr-10 text-sm outline-none transition-all focus:ring-2 focus:ring-blue-500/30"
+                        className="w-full rounded-xl px-3.5 py-3 sm:py-2.5 pr-12 text-base sm:text-sm outline-none transition-all focus:ring-2 focus:ring-blue-500/30"
                         style={{
                           background: "var(--bg)",
                           border: "1px solid var(--line)",
@@ -659,10 +659,10 @@ export default function AdminPortal({
                       <button
                         type="button"
                         onClick={() => setShowLoginPassword((v) => !v)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700"
+                        className="absolute right-1.5 top-1/2 -translate-y-1/2 p-2 rounded-lg text-slate-400 hover:text-slate-700"
                         aria-label={showLoginPassword ? "Hide password" : "Show password"}
                       >
-                        {showLoginPassword ? <EyeOff size={16} /> : <Eye size={16} />}
+                        {showLoginPassword ? <EyeOff size={17} /> : <Eye size={17} />}
                       </button>
                     </div>
                   </div>
@@ -716,7 +716,10 @@ export default function AdminPortal({
     previewMode === "staged" && selectedFileUrl ? selectedFileUrl : livePreviewUrl;
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: "var(--bg)" }}>
+    <div
+      className="min-h-screen flex flex-col overflow-x-hidden"
+      style={{ background: "var(--bg)" }}
+    >
       {/* Top Navbar */}
       <header
         className="sticky top-0 z-30"
@@ -727,34 +730,35 @@ export default function AdminPortal({
         }}
       >
         <div
-          className="mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4"
+          className="mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-4"
           style={{ maxWidth: 1320 }}
         >
-          <div className="flex items-center gap-3 min-w-0">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
             <Link
               href="/"
-              className="text-lg font-extrabold tracking-tight shrink-0"
+              className="text-base sm:text-lg font-extrabold tracking-tight shrink-0"
               style={{ color: "var(--navy)", letterSpacing: "-0.02em" }}
             >
               PARTH<span style={{ color: "var(--accent)" }}>.</span>
             </Link>
             <span className="text-slate-300 select-none">/</span>
             <span
-              className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold shrink-0"
+              className="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full text-xs font-semibold min-w-0 truncate"
               style={{
                 background: "var(--accent-soft)",
                 color: "var(--accent)",
               }}
             >
-              <ShieldCheck size={12} />
-              Admin Resume Manager
+              <ShieldCheck size={12} className="shrink-0" />
+              <span className="sm:hidden">Admin</span>
+              <span className="hidden sm:inline">Admin Resume Manager</span>
             </span>
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             {currentLoginId && (
               <span
-                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium"
+                className="hidden md:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium"
                 style={{
                   background: "var(--bg)",
                   border: "1px solid var(--line)",
@@ -770,27 +774,29 @@ export default function AdminPortal({
             )}
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition-colors hover:bg-slate-100"
+              aria-label="View Portfolio"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[38px] min-w-[38px] px-2.5 sm:px-3 py-2 rounded-lg text-xs font-semibold transition-colors hover:bg-slate-100"
               style={{
                 color: "var(--navy)",
                 border: "1px solid var(--line)",
                 background: "var(--card)",
               }}
             >
-              <ExternalLink size={13} />
+              <ExternalLink size={14} />
               <span className="hidden sm:inline">View Portfolio</span>
             </Link>
             <button
               onClick={handleLogout}
               disabled={loggingOut}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold transition-colors hover:bg-red-50 hover:text-red-600 hover:border-red-200 cursor-pointer disabled:opacity-60"
+              aria-label="Logout"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[38px] min-w-[38px] px-2.5 sm:px-3 py-2 rounded-lg text-xs font-semibold transition-colors hover:bg-red-50 hover:text-red-600 hover:border-red-200 cursor-pointer disabled:opacity-60"
               style={{
                 color: "var(--muted)",
                 border: "1px solid var(--line)",
                 background: "var(--card)",
               }}
             >
-              <LogOut size={13} />
+              <LogOut size={14} />
               <span className="hidden sm:inline">Logout</span>
             </button>
           </div>
@@ -799,28 +805,46 @@ export default function AdminPortal({
 
       {/* Main Content */}
       <main
-        className="flex-1 mx-auto w-full px-4 sm:px-6 py-7"
+        className="flex-1 mx-auto w-full px-3 sm:px-6 py-5 sm:py-7"
         style={{ maxWidth: 1320 }}
       >
-        <div className="mb-6">
-          <h1
-            className="text-2xl sm:text-3xl font-bold"
-            style={{ color: "var(--navy)", letterSpacing: "-0.02em" }}
-          >
-            Resume Management
-          </h1>
-          <p className="text-sm mt-1" style={{ color: "var(--muted)" }}>
+        <div className="mb-5 sm:mb-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h1
+              className="text-xl sm:text-3xl font-bold"
+              style={{ color: "var(--navy)", letterSpacing: "-0.02em" }}
+            >
+              Resume Management
+            </h1>
+            {currentLoginId && (
+              <span
+                className="inline-flex md:hidden items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium max-w-full"
+                style={{
+                  background: "var(--card)",
+                  border: "1px solid var(--line)",
+                  color: "var(--muted)",
+                }}
+              >
+                <span
+                  className="h-1.5 w-1.5 rounded-full shrink-0"
+                  style={{ background: "#10B981" }}
+                />
+                <span className="truncate">{currentLoginId}</span>
+              </span>
+            )}
+          </div>
+          <p className="text-xs sm:text-sm mt-1 leading-relaxed" style={{ color: "var(--muted)" }}>
             Preview your active resume PDF and upload a replacement anytime. Changes go
             live immediately on your portfolio&apos;s Download Resume buttons.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 items-start">
           {/* ── LEFT COLUMN: Status & Upload Controls ── */}
-          <div className="lg:col-span-5 flex flex-col gap-5">
+          <div className="lg:col-span-5 flex flex-col gap-4 sm:gap-5 min-w-0">
             {/* Current Live Resume Card */}
             <section
-              className="rounded-2xl p-5 sm:p-6"
+              className="rounded-2xl p-4 sm:p-6"
               style={{
                 background: "var(--card)",
                 border: "1px solid var(--line)",
@@ -906,10 +930,10 @@ export default function AdminPortal({
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap gap-2.5">
+                  <div className="flex flex-col sm:flex-row gap-2.5">
                     <a
                       href={resume.downloadUrl}
-                      className="inline-flex items-center justify-center gap-1.5 flex-1 min-w-[140px] px-4 py-2.5 rounded-xl text-xs font-semibold transition-all hover:brightness-105"
+                      className="inline-flex items-center justify-center gap-1.5 flex-1 min-h-[42px] px-4 py-2.5 rounded-xl text-xs font-semibold transition-all hover:brightness-105"
                       style={{
                         background: "var(--accent)",
                         color: "#fff",
@@ -923,7 +947,7 @@ export default function AdminPortal({
                       href={livePreviewUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold transition-colors hover:bg-slate-50"
+                      className="inline-flex items-center justify-center gap-1.5 min-h-[42px] px-4 py-2.5 rounded-xl text-xs font-semibold transition-colors hover:bg-slate-50"
                       style={{
                         background: "var(--card)",
                         color: "var(--navy)",
@@ -956,7 +980,7 @@ export default function AdminPortal({
 
             {/* Upload / Update Resume Card */}
             <section
-              className="rounded-2xl p-5 sm:p-6"
+              className="rounded-2xl p-4 sm:p-6"
               style={{
                 background: "var(--card)",
                 border: "1px solid var(--line)",
@@ -992,7 +1016,7 @@ export default function AdminPortal({
                     fileInputRef.current?.click();
                   }
                 }}
-                className="rounded-xl border-2 border-dashed px-5 py-7 text-center transition-all cursor-pointer select-none"
+                className="rounded-xl border-2 border-dashed px-4 py-6 sm:px-5 sm:py-7 text-center transition-all cursor-pointer select-none"
                 style={{
                   borderColor: isDragging ? "var(--accent)" : "#CBD5E1",
                   background: isDragging ? "var(--accent-soft)" : "var(--bg)",
@@ -1018,7 +1042,14 @@ export default function AdminPortal({
                   <UploadCloud size={22} />
                 </div>
                 <p className="text-sm font-semibold" style={{ color: "var(--navy)" }}>
-                  {isDragging ? "Drop your PDF here" : "Click to choose PDF or drag & drop"}
+                  {isDragging ? (
+                    "Drop your PDF here"
+                  ) : (
+                    <>
+                      <span className="sm:hidden">Tap to choose your resume PDF</span>
+                      <span className="hidden sm:inline">Click to choose PDF or drag &amp; drop</span>
+                    </>
+                  )}
                 </p>
                 <p className="text-xs mt-1" style={{ color: "var(--muted)" }}>
                   PDF format only · Up to 10 MB
@@ -1144,40 +1175,39 @@ export default function AdminPortal({
 
           {/* ── RIGHT COLUMN: Embedded PDF Preview ── */}
           <section
-            className="lg:col-span-7 rounded-2xl overflow-hidden flex flex-col"
+            className="lg:col-span-7 rounded-2xl overflow-hidden flex flex-col min-w-0"
             style={{
               background: "var(--card)",
               border: "1px solid var(--line)",
               boxShadow: "0 4px 20px -10px rgba(15,23,42,0.08)",
-              minHeight: 680,
             }}
           >
             {/* Preview Toolbar */}
             <div
-              className="px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3"
+              className="px-3 sm:px-5 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5"
               style={{
                 borderBottom: "1px solid var(--line)",
                 background: "#F8FAFC",
               }}
             >
-              <div className="flex items-center gap-1.5 bg-white p-1 rounded-lg border border-slate-200">
+              <div className="flex items-center gap-1 bg-white p-1 rounded-lg border border-slate-200 w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={() => setPreviewMode("live")}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer"
+                  className="inline-flex items-center justify-center gap-1.5 flex-1 sm:flex-none px-3 py-2 sm:py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer"
                   style={{
                     background: previewMode === "live" ? "var(--accent)" : "transparent",
                     color: previewMode === "live" ? "#fff" : "var(--muted)",
                   }}
                 >
                   <FileText size={13} />
-                  Current Live PDF
+                  <span>Current Live PDF</span>
                 </button>
                 {selectedFile && (
                   <button
                     type="button"
                     onClick={() => setPreviewMode("staged")}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 flex-1 sm:flex-none px-3 py-2 sm:py-1.5 rounded-md text-xs font-semibold transition-all cursor-pointer"
                     style={{
                       background:
                         previewMode === "staged" ? "var(--indigo)" : "transparent",
@@ -1185,17 +1215,17 @@ export default function AdminPortal({
                     }}
                   >
                     <Sparkles size={13} />
-                    New Selected PDF
+                    <span>New PDF</span>
                   </button>
                 )}
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 w-full sm:w-auto">
                 {previewMode === "live" && (
                   <button
                     type="button"
                     onClick={fetchResumeMeta}
-                    className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors hover:bg-white cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 flex-1 sm:flex-none min-h-[38px] sm:min-h-0 px-3 sm:px-2.5 py-2 sm:py-1.5 rounded-lg text-xs font-medium transition-colors hover:bg-white cursor-pointer"
                     style={{
                       color: "var(--muted)",
                       border: "1px solid var(--line)",
@@ -1213,7 +1243,7 @@ export default function AdminPortal({
                   href={activePreviewUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors hover:bg-white"
+                  className="inline-flex items-center justify-center gap-1.5 flex-1 sm:flex-none min-h-[38px] sm:min-h-0 px-3 sm:px-2.5 py-2 sm:py-1.5 rounded-lg text-xs font-medium transition-colors hover:bg-white"
                   style={{
                     color: "var(--navy)",
                     border: "1px solid var(--line)",
@@ -1225,8 +1255,34 @@ export default function AdminPortal({
               </div>
             </div>
 
+            {/* Mobile helper bar (some phone browsers limit inline PDF iframe scrolling) */}
+            {(resume || selectedFileUrl) && (
+              <div
+                className="md:hidden px-3 py-2.5 flex items-center justify-between gap-2 text-[11px]"
+                style={{
+                  background: "#EFF6FF",
+                  borderBottom: "1px solid #DBEAFE",
+                  color: "#1E40AF",
+                }}
+              >
+                <span className="leading-snug">
+                  Preview cut off on mobile? Open full PDF viewer.
+                </span>
+                <a
+                  href={activePreviewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg font-semibold text-white"
+                  style={{ background: "var(--accent)" }}
+                >
+                  <ExternalLink size={11} />
+                  Open
+                </a>
+              </div>
+            )}
+
             {/* PDF Viewer Frame */}
-            <div className="relative flex-1 bg-slate-100" style={{ minHeight: 620 }}>
+            <div className="relative flex-1 bg-slate-100 h-[440px] sm:h-[580px] lg:h-[680px]">
               {resume || selectedFileUrl ? (
                 <iframe
                   key={previewMode === "staged" ? selectedFileUrl : livePreviewUrl}
@@ -1237,16 +1293,15 @@ export default function AdminPortal({
                       : "Preview of current live resume PDF"
                   }
                   className="w-full h-full border-0"
-                  style={{ minHeight: 620 }}
                 />
               ) : (
-                <div className="flex flex-col items-center justify-center h-full py-24 px-6 text-center">
+                <div className="flex flex-col items-center justify-center h-full py-16 px-6 text-center">
                   <FileText size={36} className="text-slate-300 mb-3" />
                   <p className="text-sm font-semibold" style={{ color: "var(--navy)" }}>
                     No resume PDF to preview
                   </p>
                   <p className="text-xs mt-1" style={{ color: "var(--muted)" }}>
-                    Upload a PDF on the left to preview it here.
+                    Upload a PDF above to preview it here.
                   </p>
                 </div>
               )}
