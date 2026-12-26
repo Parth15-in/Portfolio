@@ -2,6 +2,12 @@ import crypto from "crypto";
 import fs from "fs/promises";
 import path from "path";
 import { NextRequest } from "next/server";
+import {
+  AUTH_GIST_FILENAME,
+  isGitHubModeEnabled,
+  readSecretGistFile,
+  writeSecretGistFile,
+} from "./github-store";
 
 export const ADMIN_COOKIE_NAME = "portfolio_admin_session";
 const SESSION_DURATION_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
@@ -85,12 +91,15 @@ export function validateCredentialsInput(loginId: unknown, password: unknown): {
   return { loginId: normalizedId, password };
 }
 
-async function readAdminRecord(): Promise<AdminRecord | null> {
+function parseAdminRecord(raw: string | null): AdminRecord | null {
+  if (!raw || !raw.trim()) {
+    return null;
+  }
   try {
-    const raw = await fs.readFile(AUTH_FILE_PATH, "utf-8");
     const parsed = JSON.parse(raw) as Partial<AdminRecord>;
     if (
       typeof parsed.loginId === "string" &&
+      parsed.loginId.trim().length > 0 &&
       typeof parsed.passwordSalt === "string" &&
       typeof parsed.passwordHash === "string" &&
       typeof parsed.sessionSecret === "string"
@@ -104,6 +113,20 @@ async function readAdminRecord(): Promise<AdminRecord | null> {
       };
     }
     return null;
+  } catch {
+    return null;
+  }
+}
+
+async function readAdminRecord(): Promise<AdminRecord | null> {
+  if (isGitHubModeEnabled()) {
+    const raw = await readSecretGistFile(AUTH_GIST_FILENAME);
+    return parseAdminRecord(raw);
+  }
+
+  try {
+    const raw = await fs.readFile(AUTH_FILE_PATH, "utf-8");
+    return parseAdminRecord(raw);
   } catch (err: unknown) {
     const code = (err as NodeJS.ErrnoException)?.code;
     if (code === "ENOENT") {
@@ -119,16 +142,15 @@ export async function isAdminConfigured(): Promise<boolean> {
 }
 
 /**
- * Permanently creates the single admin account using exclusive atomic file creation ("wx").
- * Concurrent or repeat calls are guaranteed to fail with AdminAlreadyExistsError.
+ * Permanently creates the single admin account.
+ * - GitHub mode: stores record in the private Secret Gist (never in the public repo).
+ * - Local mode: uses exclusive atomic file creation ("wx") in data/admin-auth.json.
  */
 export async function createAdminAccountOnce(
   loginIdInput: string,
   passwordInput: string
 ): Promise<{ loginId: string; createdAt: string }> {
   const { loginId, password } = validateCredentialsInput(loginIdInput, passwordInput);
-
-  await fs.mkdir(DATA_DIR, { recursive: true });
 
   const passwordSalt = crypto.randomBytes(16).toString("hex");
   const passwordHash = (await hashPassword(password, passwordSalt)).toString("hex");
@@ -142,6 +164,25 @@ export async function createAdminAccountOnce(
     sessionSecret,
     createdAt,
   };
+
+  if (isGitHubModeEnabled()) {
+    const existing = await readAdminRecord();
+    if (existing) {
+      throw new AdminAlreadyExistsError();
+    }
+
+    await writeSecretGistFile(AUTH_GIST_FILENAME, JSON.stringify(record, null, 2));
+
+    // Re-read to reduce concurrent setup race risk
+    const verified = await readAdminRecord();
+    if (!verified || verified.loginId !== loginId || verified.createdAt !== createdAt) {
+      throw new AdminAlreadyExistsError();
+    }
+
+    return { loginId, createdAt };
+  }
+
+  await fs.mkdir(DATA_DIR, { recursive: true });
 
   let handle: fs.FileHandle | null = null;
   try {

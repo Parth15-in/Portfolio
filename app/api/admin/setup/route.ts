@@ -8,6 +8,7 @@ import {
   getSessionCookieOptions,
   isAdminConfigured,
 } from "@/app/lib/admin-auth";
+import { GitHubStorageError } from "@/app/lib/github-store";
 
 export async function POST(req: NextRequest) {
   try {
@@ -68,6 +69,13 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         { error: err.message },
         { status: 400, headers: { "Cache-Control": "no-store" } }
+      );
+    }
+
+    if (err instanceof GitHubStorageError) {
+      return NextResponse.json(
+        { error: err.message },
+        { status: err.status === 400 ? 400 : 502, headers: { "Cache-Control": "no-store" } }
       );
     }
 

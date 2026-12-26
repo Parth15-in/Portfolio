@@ -34,6 +34,9 @@ export interface ResumeInfo {
   updatedAt: string;
   version: string;
   isCustomUpload: boolean;
+  storage?: "github" | "local";
+  commitSha?: string;
+  commitUrl?: string;
   previewUrl: string;
   downloadUrl: string;
 }
@@ -295,12 +298,15 @@ export default function AdminPortal({
         return;
       }
 
-      setResume(data.resume as ResumeInfo);
+      const updatedResume = data.resume as ResumeInfo;
+      setResume(updatedResume);
       clearSelectedFile();
       setPreviewMode("live");
       setPreviewKey((k) => k + 1);
       setUploadSuccess(
-        "Resume updated! The Download Resume button on your main portfolio now serves this PDF."
+        updatedResume.storage === "github"
+          ? "Resume committed to GitHub! Live downloads now serve the new PDF, and Vercel will finish auto-redeploying in ~30–60s."
+          : "Resume updated! The Download Resume button on your main portfolio now serves this PDF."
       );
     } catch {
       setUploadError("Network error while uploading. Please try again.");
@@ -879,9 +885,23 @@ export default function AdminPortal({
                         className="mt-1.5 text-[11px] font-medium"
                         style={{ color: "var(--muted)" }}
                       >
-                        {resume.isCustomUpload
-                          ? "Uploaded via Admin Portal"
-                          : "Default resume from public/Parth_Patel_Resume.pdf"}
+                        {resume.storage === "github" && resume.commitUrl ? (
+                          <>
+                            Synced to GitHub ·{" "}
+                            <a
+                              href={resume.commitUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="underline hover:text-blue-600"
+                            >
+                              Commit {resume.commitSha?.slice(0, 7) || "history"}
+                            </a>
+                          </>
+                        ) : resume.isCustomUpload ? (
+                          "Uploaded via Admin Portal"
+                        ) : (
+                          "Default resume from public/Parth_Patel_Resume.pdf"
+                        )}
                       </p>
                     </div>
                   </div>

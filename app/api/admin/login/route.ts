@@ -9,6 +9,7 @@ import {
   recordFailedLogin,
   verifyAdminCredentials,
 } from "@/app/lib/admin-auth";
+import { GitHubStorageError } from "@/app/lib/github-store";
 
 export async function POST(req: NextRequest) {
   try {
@@ -84,6 +85,12 @@ export async function POST(req: NextRequest) {
     response.cookies.set(ADMIN_COOKIE_NAME, token, getSessionCookieOptions(req));
     return response;
   } catch (err) {
+    if (err instanceof GitHubStorageError) {
+      return NextResponse.json(
+        { error: err.message },
+        { status: 502, headers: { "Cache-Control": "no-store" } }
+      );
+    }
     console.error("[API /api/admin/login] Error:", err);
     return NextResponse.json(
       { error: "Login failed. Please try again." },

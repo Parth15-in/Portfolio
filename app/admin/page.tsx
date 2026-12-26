@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { cookies } from "next/headers";
+import { unstable_rethrow } from "next/navigation";
 import {
   ADMIN_COOKIE_NAME,
   isAdminConfigured,
   verifySessionToken,
 } from "@/app/lib/admin-auth";
+import { GitHubStorageError } from "@/app/lib/github-store";
 import { getResumeMetadata, type ResumeMetadata } from "@/app/lib/resume-store";
 import AdminPortal, { type AdminInitialState } from "./AdminPortal";
 
@@ -16,7 +18,45 @@ export const metadata: Metadata = {
 };
 
 async function AdminEntry() {
-  const configured = await isAdminConfigured();
+  let configError: string | null = null;
+  let configured = false;
+
+  try {
+    configured = await isAdminConfigured();
+  } catch (err) {
+    unstable_rethrow(err);
+    if (err instanceof GitHubStorageError) {
+      configError = err.message;
+    } else {
+      throw err;
+    }
+  }
+
+  if (configError) {
+    return (
+      <div
+        className="min-h-screen flex items-center justify-center px-4"
+        style={{ background: "var(--bg)" }}
+      >
+        <div
+          className="max-w-md w-full rounded-2xl p-6 text-center"
+          style={{
+            background: "var(--card)",
+            border: "1px solid #FECACA",
+            boxShadow: "0 12px 32px -12px rgba(15,23,42,0.12)",
+          }}
+        >
+          <h1 className="text-lg font-bold mb-2" style={{ color: "#B91C1C" }}>
+            Admin Storage Configuration Error
+          </h1>
+          <p className="text-sm leading-relaxed" style={{ color: "var(--muted)" }}>
+            {configError}
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   let initialState: AdminInitialState = {
     isConfigured: configured,
     isAuthenticated: false,
