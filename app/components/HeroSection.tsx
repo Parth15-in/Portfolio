@@ -330,10 +330,8 @@ export default function HeroSection() {
                 <ArrowRight size={15} />
               </button>
               <a
-                href="/Parth_Patel_Resume.pdf"
+                href="/api/resume?download=1"
                 download="Parth_Patel_Resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
                 className="flex items-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold transition-all duration-200 hover:scale-105 active:scale-95"
                 style={{
                   background: "var(--card)",

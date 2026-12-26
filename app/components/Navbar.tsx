@@ -130,10 +130,8 @@ export default function Navbar() {
           />
 
           <a
-            href="/Parth_Patel_Resume.pdf"
+            href="/api/resume?download=1"
             download="Parth_Patel_Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
             className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full font-semibold transition-all duration-200 hover:scale-105 active:scale-95"
             style={{
               fontSize: "13px",
@@ -189,10 +187,8 @@ export default function Navbar() {
             );
           })}
           <a
-            href="/Parth_Patel_Resume.pdf"
+            href="/api/resume?download=1"
             download="Parth_Patel_Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
             className="flex items-center gap-2 px-3 py-2.5 rounded-lg text-sm font-semibold mt-1"
             style={{ background: "var(--accent)", color: "#fff" }}
             onClick={() => setMenuOpen(false)}
