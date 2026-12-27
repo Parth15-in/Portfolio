@@ -1,0 +1,94 @@
+name: Auto-Ingest AI Chatbot Knowledge
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - public/Parth_Patel_Resume.pdf
+      - app/lib/data.ts
+      - app/lib/rag/extractor.ts
+      - app/lib/rag/ingest.ts
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-ingest-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ingest:
+    name: Re-index Resume & Portfolio Vectors
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Cache Xenova embedding model weights
+        uses: actions/cache@v4
+        with:
+          path: |
+            node_modules/@xenova/transformers/.cache
+            ~/.cache/huggingface
+            /tmp/.cache
+          key: xenova-all-minilm-l6-v2-v1
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run knowledge ingestion
+        env:
+          CI: "true"
+          EMBEDDING_PROVIDER: local
+        run: npm run ingest
+
+      - name: Validate generated vector index
+        run: |
+          node -e '
+            const fs = require("fs");
+            const data = JSON.parse(fs.readFileSync("app/lib/rag/vector-index.json", "utf8"));
+            if (!Array.isArray(data.records) || data.records.length === 0) {
+              throw new Error("vector-index.json has no records");
+            }
+            const resumeCount = data.records.filter(r => r.metadata?.source === "resume").length;
+            if (resumeCount === 0) {
+              throw new Error("vector-index.json has 0 resume chunks");
+            }
+            if (!Number.isInteger(data.dimension) || data.dimension <= 0) {
+              throw new Error("vector-index.json has invalid embedding dimension");
+            }
+            const badVector = data.records.find(r => !Array.isArray(r.values) || r.values.length !== data.dimension);
+            if (badVector) {
+              throw new Error(`Invalid vector length for record ${badVector.id}`);
+            }
+            console.log(`Validated vector-index.json: ${data.records.length} chunks (${resumeCount} resume), dim=${data.dimension}`);
+          '
+
+      - name: Commit and push updated vector index
+        run: |
+          if git diff --quiet -- app/lib/rag/vector-index.json; then
+            echo "vector-index.json is already up to date — skipping commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add app/lib/rag/vector-index.json
+          # NOTE: Do NOT add [skip ci] here — Vercel needs to deploy the updated vector index!
+          # GitHub Actions avoids loops because GITHUB_TOKEN pushes do not re-trigger workflows
+          # and vector-index.json is excluded from trigger paths.
+          git commit -m "chore(rag): auto-reindex vector-index.json after resume/data update"
+          git pull --rebase origin main
+          git push origin main

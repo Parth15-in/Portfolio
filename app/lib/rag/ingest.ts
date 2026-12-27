@@ -21,7 +21,12 @@ export async function runIngestion(): Promise<IngestionStats> {
   // 1. Extract chunks
   console.log("\n[1/4] Extracting portfolio content and parsing resume PDF...");
   const extractedChunks = await extractAllKnowledge();
-  console.log(`✓ Extracted ${extractedChunks.length} document chunks.`);
+  const resumeChunkCount = extractedChunks.filter(c => c.metadata.source === "resume").length;
+  console.log(`✓ Extracted ${extractedChunks.length} document chunks (${resumeChunkCount} from resume PDF).`);
+
+  if (resumeChunkCount === 0) {
+    throw new Error("Aborting ingestion: 0 resume chunks extracted from PDF.");
+  }
 
   // 2. Identify changed chunks
   console.log("\n[2/4] Checking existing indexed records for changes...");
@@ -83,20 +88,26 @@ export async function runIngestion(): Promise<IngestionStats> {
     }
   }
 
-  // 4. Upsert to vector store
-  const targetStore = getActiveVectorStoreName();
-  console.log(`\n[4/4] Upserting to vector store: ${targetStore}...`);
-  await upsertChunks(allFinalChunks, allFinalEmbeddings);
-
-  // Clean up obsolete chunks
+  // Determine obsolete chunks before writing
   const currentIds = new Set(extractedChunks.map(c => c.id));
   const obsoleteIds = existingRecords
     .filter(r => !currentIds.has(r.id))
     .map(r => r.id);
 
-  if (obsoleteIds.length > 0) {
-    console.log(`- Cleaning up ${obsoleteIds.length} obsolete chunks...`);
-    LocalVectorStore.delete(obsoleteIds);
+  // 4. Upsert only when something actually changed (prevents noisy commits & redundant redeploys)
+  const targetStore = getActiveVectorStoreName();
+  const hasChanges = newCount > 0 || updatedCount > 0 || obsoleteIds.length > 0;
+
+  if (hasChanges) {
+    console.log(`\n[4/4] Upserting to vector store: ${targetStore}...`);
+    await upsertChunks(allFinalChunks, allFinalEmbeddings);
+
+    if (obsoleteIds.length > 0) {
+      console.log(`- Cleaning up ${obsoleteIds.length} obsolete chunks...`);
+      LocalVectorStore.delete(obsoleteIds);
+    }
+  } else {
+    console.log(`\n[4/4] No changes detected — keeping existing ${targetStore} untouched.`);
   }
 
   const durationMs = Date.now() - startTime;

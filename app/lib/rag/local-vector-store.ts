@@ -66,9 +66,11 @@ function loadRecords(): VectorRecord[] {
 }
 
 function saveRecords(records: VectorRecord[]): void {
-  inMemoryRecords = records;
+  const sortedRecords = [...records].sort((a, b) => a.id.localeCompare(b.id));
+  inMemoryRecords = sortedRecords;
+  const dir = path.dirname(INDEX_FILE);
+  const tempFile = path.join(dir, `.vector-index.${process.pid}.tmp`);
   try {
-    const dir = path.dirname(INDEX_FILE);
     if (!fs.existsSync(dir)) {
       fs.mkdirSync(dir, { recursive: true });
     }
@@ -76,14 +78,19 @@ function saveRecords(records: VectorRecord[]): void {
     const data: LocalStoreData = {
       version: 1,
       model: process.env.EMBEDDING_PROVIDER === "openai" ? "text-embedding-3-small" : "Xenova/all-MiniLM-L6-v2",
-      dimension: records.length > 0 ? records[0].values.length : 384,
+      dimension: sortedRecords.length > 0 ? sortedRecords[0].values.length : 384,
       updatedAt: new Date().toISOString(),
-      records,
+      records: sortedRecords,
     };
 
-    fs.writeFileSync(INDEX_FILE, JSON.stringify(data, null, 2), "utf-8");
+    fs.writeFileSync(tempFile, JSON.stringify(data, null, 2), "utf-8");
+    fs.renameSync(tempFile, INDEX_FILE);
   } catch (err) {
+    try {
+      if (fs.existsSync(tempFile)) fs.unlinkSync(tempFile);
+    } catch {}
     console.error("[LocalVectorStore] Error writing index file:", err);
+    throw err;
   }
 }
 

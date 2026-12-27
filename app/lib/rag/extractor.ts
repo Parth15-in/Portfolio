@@ -9,7 +9,65 @@ function hashText(text: string): string {
 }
 
 /**
- * Parses text from the local Resume PDF using pdf-parse.
+ * Fallback PDF text extraction using pdf2json if pdf-parse fails on a PDF layout.
+ */
+async function extractPdfTextWithPdf2Json(buffer: Buffer): Promise<string> {
+  return new Promise((resolve) => {
+    try {
+      // @ts-ignore
+      const PDFParser = require("pdf2json");
+      const pdfParser = new PDFParser(null, 1);
+      const timeout = setTimeout(() => resolve(""), 10000);
+
+      pdfParser.on("pdfParser_dataError", () => {
+        clearTimeout(timeout);
+        resolve("");
+      });
+
+      pdfParser.on("pdfParser_dataReady", (pdfData: any) => {
+        clearTimeout(timeout);
+        try {
+          const raw = pdfParser.getRawTextContent();
+          if (raw && raw.trim().length >= 50) {
+            resolve(
+              raw
+                .replace(/----------------Page \(\d+\) Break----------------/gi, "\n\n")
+                .replace(/\r\n/g, "\n")
+                .trim()
+            );
+            return;
+          }
+
+          let manualText = "";
+          for (const page of pdfData?.Pages || []) {
+            for (const item of page?.Texts || []) {
+              for (const r of item?.R || []) {
+                if (r?.T) {
+                  try {
+                    manualText += decodeURIComponent(r.T) + " ";
+                  } catch {
+                    manualText += r.T + " ";
+                  }
+                }
+              }
+            }
+            manualText += "\n";
+          }
+          resolve(manualText.trim());
+        } catch {
+          resolve("");
+        }
+      });
+
+      pdfParser.parseBuffer(buffer);
+    } catch {
+      resolve("");
+    }
+  });
+}
+
+/**
+ * Parses text from the local Resume PDF using pdf-parse with pdf2json fallback.
  */
 export async function parseResumePDF(): Promise<string> {
   const resumePaths = [
@@ -38,15 +96,19 @@ export async function parseResumePDF(): Promise<string> {
     // @ts-ignore
     const pdfParser = require("pdf-parse/lib/pdf-parse.js");
     const data = await pdfParser(buffer);
-    if (data && data.text && data.text.trim().length > 0) {
+    if (data && data.text && data.text.trim().length >= 50) {
       return data.text;
     }
   } catch (err) {
-    console.warn("[Extractor] Error running pdf-parse:", err);
+    console.warn("[Extractor] pdf-parse failed, trying pdf2json fallback:", err);
   }
 
-  // If PDF parsing encounters an issue, read as raw string or report clear error
-  throw new Error("Unable to extract text from Resume PDF.");
+  const fallbackText = await extractPdfTextWithPdf2Json(buffer);
+  if (fallbackText && fallbackText.trim().length >= 50) {
+    return fallbackText;
+  }
+
+  throw new Error("Unable to extract selectable text from Resume PDF.");
 }
 
 /**
@@ -60,11 +122,11 @@ export async function extractAllKnowledge(): Promise<DocumentChunk[]> {
 
   // About & Bio
   const aboutText = `
-Parth Patel is a Full Stack AI Engineer and Computer Engineering graduate from MIT World Peace University (MIT-WPU), Pune, India.
+Parth Patel is a Software Engineer and Computer Engineering graduate from MIT World Peace University (MIT-WPU), Pune, India.
 He has hands-on experience building scalable web applications, developing reliable backend systems, optimizing databases, and integrating AI into practical software products.
 He completed a 6-month Full Stack Developer Internship at Shakktii AI (January 2026 – June 2026).
 Parth is passionate about combining clean user interfaces, robust backend architectures, and AI solutions to solve real-world problems.
-He is open to software engineering and full-stack AI engineer opportunities.
+He is open to software engineering and full-stack developer opportunities.
 `.trim();
 
   chunks.push({
@@ -270,7 +332,7 @@ ${achievement.downloadUrl ? `Download Document: ${achievement.downloadUrl} (${ac
   const contactText = `
 Contact Information and Public Profiles for Parth Patel:
 - Name: Parth Patel
-- Role: Full Stack AI Engineer
+- Role: Software Engineer
 - Email: parthpatel15423@gmail.com
 - Phone: +91 7776925200
 - Location: Pune, Maharashtra, India
@@ -407,30 +469,29 @@ Answer: ${qa.answer}
   }
 
   // ─── 3. RESUME PDF DATA ──────────────────────────────────────────────────
-  try {
-    const resumeRawText = await parseResumePDF();
+  // Fail loudly if resume parsing fails so ingestion never silently deletes existing resume chunks.
+  const resumeRawText = await parseResumePDF();
+  const resumeSections = extractResumeSections(resumeRawText);
 
-    // Chunk the parsed resume into meaningful semantic sections
-    const resumeSections = extractResumeSections(resumeRawText);
+  if (resumeSections.length === 0) {
+    throw new Error("Resume PDF was parsed, but produced 0 indexable sections.");
+  }
 
-    for (const sec of resumeSections) {
-      chunks.push({
-        id: `resume-${sec.category}-${sec.slug}`,
-        content: `From Parth Patel's Resume:\nSection: ${sec.title}\n\n${sec.content}`,
-        contentHash: hashText(sec.content),
-        metadata: {
-          source: "resume",
-          category: sec.category,
-          section: `Resume: ${sec.title}`,
-          projectName: sec.projectName,
-          sourceFile: "public/Parth_Patel_Resume.pdf",
-          url: "/Parth_Patel_Resume.pdf",
-          updatedAt: now,
-        },
-      });
-    }
-  } catch (err) {
-    console.error("[Extractor] Warning: Could not parse resume PDF:", err);
+  for (const sec of resumeSections) {
+    chunks.push({
+      id: `resume-${sec.category}-${sec.slug}`,
+      content: `From Parth Patel's Resume:\nSection: ${sec.title}\n\n${sec.content}`,
+      contentHash: hashText(sec.content),
+      metadata: {
+        source: "resume",
+        category: sec.category,
+        section: `Resume: ${sec.title}`,
+        projectName: sec.projectName,
+        sourceFile: "public/Parth_Patel_Resume.pdf",
+        url: "/Parth_Patel_Resume.pdf",
+        updatedAt: now,
+      },
+    });
   }
 
   return chunks;
@@ -444,80 +505,83 @@ interface ParsedResumeSection {
   content: string;
 }
 
+const HEADING_PATTERNS: Array<{
+  regex: RegExp;
+  title: string;
+  slug: string;
+  category: KnowledgeCategory;
+}> = [
+  {
+    regex: /^(?:PROFILE|PROFESSIONAL\s+SUMMARY|SUMMARY|OBJECTIVE|CAREER\s+OBJECTIVE|ABOUT\s+ME|ABOUT)$/i,
+    title: "Profile & Objective",
+    slug: "profile",
+    category: "about",
+  },
+  {
+    regex: /^(?:INTERNSHIP\s+EXPERIENCE|PROFESSIONAL\s+EXPERIENCE|WORK\s+EXPERIENCE|EXPERIENCE|INTERNSHIPS?)$/i,
+    title: "Experience",
+    slug: "experience",
+    category: "experience",
+  },
+  {
+    regex: /^(?:EDUCATION|ACADEMIC\s+BACKGROUND|ACADEMICS)$/i,
+    title: "Education",
+    slug: "education",
+    category: "education",
+  },
+  {
+    regex: /^(?:TECHNICAL\s+SKILLS|SKILLS|CORE\s+SKILLS|SKILLS\s*&\s*TOOLS|TOOLS\s*&\s*TECHNOLOGIES)$/i,
+    title: "Technical Skills Matrix",
+    slug: "technical-skills",
+    category: "skills",
+  },
+  {
+    regex: /^(?:ACHIEVEMENTS(?:\s*&\s*PATENTS)?|HONORS(?:\s*&\s*AWARDS)?|AWARDS|PATENTS|CERTIFICATIONS|CERTIFICATIONS\s*&\s*ACHIEVEMENTS)$/i,
+    title: "Achievements & Patents",
+    slug: "achievements-patents",
+    category: "achievements",
+  },
+  {
+    regex: /^(?:PROJECTS|KEY\s+PROJECTS|PERSONAL\s+PROJECTS|ACADEMIC\s+PROJECTS|SELECTED\s+PROJECTS)$/i,
+    title: "Projects",
+    slug: "projects",
+    category: "projects",
+  },
+];
+
 function extractResumeSections(rawText: string): ParsedResumeSection[] {
   const sections: ParsedResumeSection[] = [];
 
-  // Normalize whitespace and line breaks
   const normalized = rawText
     .replace(/\r\n/g, "\n")
     .replace(/[ \t]+/g, " ")
     .replace(/\n{3,}/g, "\n\n")
     .trim();
 
-  // Profile Section
-  const profileMatch = normalized.match(/PROFILE\n([\s\S]*?)(?=INTERNSHIP EXPERIENCE|EDUCATION|SKILLS|ACHIEVEMENTS|PROJECTS|$)/i);
-  if (profileMatch && profileMatch[1].trim()) {
-    sections.push({
-      title: "Profile & Objective",
-      slug: "profile",
-      category: "about",
-      content: profileMatch[1].trim(),
-    });
+  if (!normalized) {
+    return sections;
   }
 
-  // Internship Experience Section
-  const experienceMatch = normalized.match(/INTERNSHIP EXPERIENCE\n([\s\S]*?)(?=EDUCATION|SKILLS|ACHIEVEMENTS|PROJECTS|$)/i);
-  if (experienceMatch && experienceMatch[1].trim()) {
-    sections.push({
-      title: "Internship Experience (Shakktii AI)",
-      slug: "shakktii-internship",
-      category: "experience",
-      content: experienceMatch[1].trim(),
-    });
-  }
+  // Split resume into sections using flexible heading detection so updated resume layouts never drop content
+  const lines = normalized.split("\n");
+  let currentHeader: (typeof HEADING_PATTERNS)[number] | null = null;
+  let buffer: string[] = [];
 
-  // Education Section
-  const educationMatch = normalized.match(/EDUCATION\n([\s\S]*?)(?=SKILLS|ACHIEVEMENTS|PROJECTS|INTERNSHIP|$)/i);
-  if (educationMatch && educationMatch[1].trim()) {
-    sections.push({
-      title: "Education (MIT-WPU Pune)",
-      slug: "mit-wpu",
-      category: "education",
-      content: educationMatch[1].trim(),
-    });
-  }
+  const flushCurrent = () => {
+    if (!currentHeader) {
+      buffer = [];
+      return;
+    }
+    const content = buffer.join("\n").trim();
+    buffer = [];
+    if (!content) return;
 
-  // Skills Section
-  const skillsMatch = normalized.match(/SKILLS\n([\s\S]*?)(?=ACHIEVEMENTS|PROJECTS|EDUCATION|INTERNSHIP|$)/i);
-  if (skillsMatch && skillsMatch[1].trim()) {
-    sections.push({
-      title: "Technical Skills Matrix",
-      slug: "technical-skills",
-      category: "skills",
-      content: skillsMatch[1].trim(),
-    });
-  }
-
-  // Achievements Section
-  const achievementsMatch = normalized.match(/ACHIEVEMENTS\n([\s\S]*?)(?=PROJECTS|SKILLS|EDUCATION|INTERNSHIP|$)/i);
-  if (achievementsMatch && achievementsMatch[1].trim()) {
-    sections.push({
-      title: "Achievements & Patents",
-      slug: "achievements-patents",
-      category: "achievements",
-      content: achievementsMatch[1].trim(),
-    });
-  }
-
-  // Projects Section
-  const projectsMatch = normalized.match(/PROJECTS\n([\s\S]*?)(?=$)/i);
-  if (projectsMatch && projectsMatch[1].trim()) {
-    const projText = projectsMatch[1].trim();
-
-    // Check for QuizLab project in resume
-    if (projText.toLowerCase().includes("quiz")) {
-      const quizMatch = projText.match(/AI Quiz Generation Website[\s\S]*?(?=Hardware Shop Management System|$)/i);
-      if (quizMatch) {
+    if (currentHeader.slug === "projects") {
+      const addedSpecific: string[] = [];
+      const quizMatch = content.match(
+        /AI Quiz Generation Website[\s\S]*?(?=Hardware Shop Management System|$)/i
+      );
+      if (quizMatch && quizMatch[0].trim()) {
         sections.push({
           title: "AI Quiz Generation Website (QuizLab)",
           slug: "quizlab-resume",
@@ -525,13 +589,13 @@ function extractResumeSections(rawText: string): ParsedResumeSection[] {
           projectName: "QuizLab",
           content: quizMatch[0].trim(),
         });
+        addedSpecific.push(quizMatch[0]);
       }
-    }
 
-    // Check for Hardware Shop in resume
-    if (projText.toLowerCase().includes("hardware shop")) {
-      const hwMatch = projText.match(/Hardware Shop Management System[\s\S]*?(?=$)/i);
-      if (hwMatch) {
+      const hwMatch = content.match(
+        /Hardware Shop Management System[\s\S]*?(?=$)/i
+      );
+      if (hwMatch && hwMatch[0].trim()) {
         sections.push({
           title: "Hardware Shop Management System (POS)",
           slug: "hardware-shop-resume",
@@ -539,6 +603,66 @@ function extractResumeSections(rawText: string): ParsedResumeSection[] {
           projectName: "Hardware Shop POS",
           content: hwMatch[0].trim(),
         });
+        addedSpecific.push(hwMatch[0]);
+      }
+
+      // Preserve the complete Projects section whenever headings differ or new projects are added
+      const coveredLength = addedSpecific.reduce((sum, s) => sum + s.trim().length, 0);
+      if (addedSpecific.length === 0 || content.length > coveredLength + 80) {
+        sections.push({
+          title: "Projects (Complete Resume Section)",
+          slug: "all-projects-resume",
+          category: "projects",
+          content,
+        });
+      }
+      return;
+    }
+
+    sections.push({
+      title:
+        currentHeader.slug === "experience"
+          ? "Experience"
+          : currentHeader.slug === "education"
+          ? "Education"
+          : currentHeader.title,
+      slug:
+        currentHeader.slug === "experience"
+          ? "shakktii-internship"
+          : currentHeader.slug === "education"
+          ? "mit-wpu"
+          : currentHeader.slug,
+      category: currentHeader.category,
+      content,
+    });
+  };
+
+  for (const line of lines) {
+    const cleaned = line.trim().replace(/[:\-–—]+$/, "").trim();
+    const matched = HEADING_PATTERNS.find((h) => h.regex.test(cleaned));
+    if (matched) {
+      flushCurrent();
+      currentHeader = matched;
+    } else if (currentHeader) {
+      buffer.push(line);
+    }
+  }
+  flushCurrent();
+
+  // Fallback for completely novel resume formats: chunk entire extracted text so nothing is lost
+  if (sections.length === 0) {
+    const chunkSize = 1500;
+    let idx = 1;
+    for (let start = 0; start < normalized.length; start += chunkSize) {
+      const slice = normalized.slice(start, start + chunkSize).trim();
+      if (slice) {
+        sections.push({
+          title: idx === 1 ? "Resume Content" : `Resume Content (Part ${idx})`,
+          slug: `full-text-${idx}`,
+          category: "about",
+          content: slice,
+        });
+        idx++;
       }
     }
   }
