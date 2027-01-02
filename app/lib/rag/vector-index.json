@@ -2,7 +2,7 @@
   "version": 1,
   "model": "Xenova/all-MiniLM-L6-v2",
   "dimension": 384,
-  "updatedAt": "2027-01-01T17:34:49.929Z",
+  "updatedAt": "2027-01-02T05:53:48.944Z",
   "records": [
     {
       "id": "portfolio-about-bio",
@@ -397,7 +397,7 @@
         "category": "about",
         "section": "About Me",
         "sourceFile": "app/components/AboutSection.tsx",
-        "updatedAt": "2027-01-01T17:34:48.755Z",
+        "updatedAt": "2027-01-02T05:53:47.692Z",
         "content": "Parth Patel is a Software Engineer and Computer Engineering graduate from MIT World Peace University (MIT-WPU), Pune, India.\nHe has hands-on experience building scalable web applications, developing reliable backend systems, optimizing databases, and integrating AI into practical software products.\nHe completed a 6-month Full Stack Developer Internship at Shakktii AI (January 2026 – June 2026).\nParth is passionate about combining clean user interfaces, robust backend architectures, and AI solutions to solve real-world problems.\nHe is open to software engineering and full-stack developer opportunities.",
         "contentHash": "7ba9f6bffc1b338820fcdd47bcf2881af969bb86c9519a495bf8ee2132ed0715"
       }
@@ -796,7 +796,7 @@
         "section": "Achievement: Indian Patent Holder",
         "sourceFile": "app/lib/data.ts",
         "url": "/Indian_Patent_Report_Parth_Patel.pdf",
-        "updatedAt": "2027-01-01T17:34:48.755Z",
+        "updatedAt": "2027-01-02T05:53:47.692Z",
         "content": "Achievement: Indian Patent Holder\nType: PATENT\nDescription: Published patent titled \"A Method for Operating a Touchless Mouse Using Gesture Recognition to Enhance User Interaction and Improve Accessibility\" related to gesture recognition and touchless computer interaction.\nDownload Document: /Indian_Patent_Report_Parth_Patel.pdf (Download Patent Report)",
         "contentHash": "1b3330473968371aa53aaf2c1c530136145d5b718ed7a67a316fdfcc5437630a"
       }
@@ -1194,7 +1194,7 @@
         "category": "achievements",
         "section": "Achievement: Volunteer — RIDE",
         "sourceFile": "app/lib/data.ts",
-        "updatedAt": "2027-01-01T17:34:48.755Z",
+        "updatedAt": "2027-01-02T05:53:47.692Z",
         "content": "Achievement: Volunteer — RIDE\nType: VOLUNTEER\nDescription: Volunteered as a Marketing Member at RIDE (Research, Innovation, Design, Entrepreneurship), supporting outreach and promotional activities.",
         "contentHash": "10905e70a9046eea463b3a7bb6967e95d1788fa283962f63a7ca9c4c349aad97"
       }
@@ -1593,7 +1593,7 @@
         "section": "Achievement: Silver Medal — Visualathon",
         "sourceFile": "app/lib/data.ts",
         "url": "/Silver_Medal_Certificate_Parth_Patel.pdf",
-        "updatedAt": "2027-01-01T17:34:48.755Z",
+        "updatedAt": "2027-01-02T05:53:47.692Z",
         "content": "Achievement: Silver Medal — Visualathon\nType: AWARD\nDescription: Secured a Silver Medal at Visualathon for redesigning the IRCTC interface, focusing on improved user experience, usability, and color-coded train categorization.\nDownload Document: /Silver_Medal_Certificate_Parth_Patel.pdf (Download Certificate)",
         "contentHash": "a234f9e2408ec8af072f73df3399811975291de958a04791db255357727fd906"
       }
@@ -1991,7 +1991,7 @@
         "category": "achievements",
         "section": "Achievements & Honors Summary",
         "sourceFile": "app/lib/data.ts",
-        "updatedAt": "2027-01-01T17:34:48.755Z",
+        "updatedAt": "2027-01-02T05:53:47.692Z",
         "content": "Achievements, Honors, Patents, and Awards of Parth Patel:\n1. Indian Patent: Published patent titled \"A Method for Operating a Touchless Mouse Using Gesture Recognition to Enhance User Interaction and Improve Accessibility\" in Computer Science. The system uses a wearable finger band equipped with a high-resolution motion sensor to capture hand and finger movements in 3D space, processed by an AI-driven gesture recognition algorithm that converts gestures into cursor movements and control commands. It adapts to user interaction patterns via machine learning, improving accessibility for people with mobility impairments. Report: /Indian_Patent_Report_Parth_Patel.pdf\n2. Silver Medal at Visualathon: Awarded Silver Medal for redesigning the IRCTC train booking interface. The redesign focused on accessibility and simplifying the booking experience with color-coded train categories (Intercity, Superfast, Rajdhani Express), expanding abbreviations into full-form labels, a step-by-step booking process, live train tracking, one-tap payments, instant refunds, and multi-factor authentication. Certificate: /Silver_Medal_Certificate_Parth_Patel.pdf\n3. RIDE Volunteer: Marketing Member at RIDE (Research, Innovation, Design, Entrepreneurship), supporting tech outreach and promotion.",
         "contentHash": "2ec54537231cb4af02562fbae4a1c2227b257149893ea86c1457e683a0880c42"
       }
@@ -2389,7 +2389,7 @@
         "category": "contact",
         "section": "Contact Information",
         "sourceFile": "app/components/ContactSection.tsx",
-        "updatedAt": "2027-01-01T17:34:48.755Z",
+        "updatedAt": "2027-01-02T05:53:47.692Z",
         "content": "Contact Information and Public Profiles for Parth Patel:\n- Name: Parth Patel\n- Role: Software Engineer\n- Email: parthpatel15423@gmail.com\n- Phone: +91 7776925200\n- Location: Pune, Maharashtra, India\n- GitHub: https://github.com/Parth15-in\n- LinkedIn: https://www.linkedin.com/in/parthpatel15423/\n- Instagram: https://www.instagram.com/parthpatel15423\n- Portfolio Website: Local / Vercel deployed portfolio\n- Resume: Downloadable from portfolio at /Parth_Patel_Resume.pdf",
         "contentHash": "d881026f1d47393c6e0810b44a9a7dab12dcbf75f2821982dfe8a39e6375bbc7"
       }
@@ -2787,7 +2787,7 @@
         "category": "education",
         "section": "Education",
         "sourceFile": "app/components/EducationSection.tsx",
-        "updatedAt": "2027-01-01T17:34:48.755Z",
+        "updatedAt": "2027-01-02T05:53:47.692Z",
         "content": "Education for Parth Patel:\nDegree: Bachelor of Technology (B.Tech) in Computer Engineering\nInstitution: MIT World Peace University (MIT-WPU), Pune, Maharashtra, India\nDuration: August 2023 – July 2026 (Graduating Class of 2026)\nAcademic Performance: CGPA 7.12 / 10\nCore Coursework: Data Structures & Algorithms, Database Management Systems (DBMS), Operating Systems, Computer Networks, Software Engineering, Object-Oriented Programming, AI & Machine Learning.",
         "contentHash": "8496b81043b50ebca2191ec85e6bd2c2ef69faa14b8d25ae1ba20c1307fc31be"
       }
@@ -3186,7 +3186,7 @@
         "section": "Experience - Shakktii AI",
         "sourceFile": "app/components/ExperienceSection.tsx",
         "url": "https://www.shakktii.in/",
-        "updatedAt": "2027-01-01T17:34:48.755Z",
+        "updatedAt": "2027-01-02T05:53:47.692Z",
         "content": "Professional Internship Experience:\nCompany: Shakktii AI (https://www.shakktii.in/)\nRole: Full Stack Developer Intern\nDuration: January 2026 – June 2026 (6 months)\nLocation: Pune, Maharashtra, India\nPlatform: MockMingle — AI-powered EdTech interview preparation platform serving over 500 users.\n\nDetailed Contributions and Responsibilities:\n1. Developed and enhanced application features using React.js and Next.js, significantly improving usability and frontend functionality.\n2. Integrated AI capabilities and refined prompts using few-shot examples and rubric-based evaluation criteria (clarity, technical accuracy, confidence) to enhance the quality, relevance, and consistency of AI-generated interview questions and feedback.\n3. Designed and maintained 10+ RESTful APIs for user authentication, interview session management, and core backend functionality.\n4. Profiled slow API endpoints to identify redundant MongoDB queries and unnecessarily large response payloads. Query performance was improved through proper indexing, optimized database queries, and response payload pruning, reducing average API response latency by 25%.\n5. Tested REST APIs, resolved complex application bugs, and collaborated in Agile workflows using GitHub Actions CI/CD pipelines (automated linting, type-checking, unit testing) and Postman API collections, reducing team debugging time by 30%.\n6. Tech stack utilized during internship: React.js, Next.js, TypeScript, Node.js, MongoDB, REST APIs, OpenAI API, GitHub, CI/CD, Postman.",
         "contentHash": "6297e82151dcf7dba8b0244efdcadae9c477e01ec51c00e1a1facf4f0bb7b702"
       }
@@ -3584,7 +3584,7 @@
         "category": "highlights",
         "section": "Highlights",
         "sourceFile": "app/lib/data.ts",
-        "updatedAt": "2027-01-01T17:34:48.755Z",
+        "updatedAt": "2027-01-02T05:53:47.692Z",
         "content": "Key Career Highlights for Parth Patel:\n- 6 Months: Full Stack Developer Internship at Shakktii AI in Pune.\n- 500+ Users: Reach of MockMingle, an AI-powered EdTech platform he contributed to.\n- 15+ Modules: Scalable full-stack modules engineered across frontend and backend.\n- 25% Faster: API response latency reduction achieved through backend and database optimization.\n- 30% Reduced Debugging Time: Through Agile workflows, CI/CD pipelines, and GitHub collaboration.",
         "contentHash": "6ed8d624b5c25bc3a26b43716e6bfe7bdd53ea87db801d8f8a769e904df5c355"
       }
@@ -3983,7 +3983,7 @@
         "section": "Project: Hardware Shop POS",
         "projectName": "Hardware Shop POS",
         "sourceFile": "app/lib/data.ts",
-        "updatedAt": "2027-01-01T17:34:48.755Z",
+        "updatedAt": "2027-01-02T05:53:47.692Z",
         "content": "Project: Hardware Shop POS (Full-Stack Desktop Point-of-Sale System)\nType: Personal / Technical Project\nDescription: A full-stack desktop point-of-sale application designed to manage inventory, billing, suppliers, and payments for a hardware shop.\nBackend & Architecture: Demonstrates full-stack and backend engineering, RESTful APIs, relational data modeling with PostgreSQL and Prisma ORM.\nRelease & Availability: Publicly released and available for download (Windows .exe desktop application: https://github.com/Parth15-in/HardwarePRO#download-desktop-app-windows-exe)\nGitHub Repository: Public repository at https://github.com/Parth15-in/HardwarePRO\nTech Stack: Electron, Next.js, TypeScript, PostgreSQL, Prisma ORM, Recharts\nKey Features and Implementations:\n- Inventory and product management\n- Billing and sales operations\n- Supplier management system\n- Multi-tier pricing: Regular, Electrician, and Plumber categories\n- Credit management and partial payment tracking\n- Reporting dashboard with Recharts visualizations\n- PDF and Excel export support\n- Relational database with optimized indexes",
         "contentHash": "74e00f6cfa291e87eb816b610ea1e561e5b86f2cd6c7c17b5964add3bb4bab79"
       }
@@ -4383,7 +4383,7 @@
         "projectName": "QuizLab",
         "sourceFile": "app/lib/data.ts",
         "url": "https://quizlab.vercel.app",
-        "updatedAt": "2027-01-01T17:34:48.755Z",
+        "updatedAt": "2027-01-02T05:53:47.692Z",
         "content": "Project: QuizLab (AI-Powered Quiz Generation Platform)\nType: Personal / Technical Project\nDescription: An AI-powered quiz generation platform that generates quizzes in real time using the GroqAI API and prompt engineering.\nBackend & Architecture: Demonstrates full-stack and backend engineering, RESTful APIs, relational data modeling with PostgreSQL and Prisma ORM.\nLive URL: https://quizlab.vercel.app\nRepository details documented in portfolio\nTech Stack: GroqAI, TypeScript, Next.js, NextAuth, Prisma ORM, PostgreSQL, Tailwind CSS, Node.js\nKey Features and Implementations:\n- AI-powered real-time quiz generation via GroqAI\n- REST APIs for quiz generation and answer validation\n- Authentication using NextAuth\n- Database operations using Prisma ORM and PostgreSQL\n- Responsive interface using Tailwind CSS and shadcn/ui\n- Deployed on Vercel",
         "contentHash": "138be93be304e3b9ccb5724a2bfd03b5ed67ce9a5029d93dce45a5e1e99c005b"
       }
@@ -4782,7 +4782,7 @@
         "section": "Hardware Shop POS — Credit & Ledger Management",
         "projectName": "Hardware Shop POS",
         "sourceFile": "app/lib/rag/extractor.ts",
-        "updatedAt": "2027-01-01T17:34:48.755Z",
+        "updatedAt": "2027-01-02T05:53:47.692Z",
         "content": "Verified Topic & Engineering Details: Hardware Shop POS — Credit & Ledger Management\nQuestion: How did Parth handle credit management and partial payment tracking in Hardware Shop POS?\nAnswer: Each customer account has a ledger tracking outstanding balance, credit limit, and transaction history. Partial payments record payment events linked to invoices, using database transactions in Prisma to ensure atomic updates to customer debt and shop revenue records.",
         "contentHash": "bdd715d03df7f137e0c4e14d8c9d0073973772f6a0cb086bc4efc27880f02686"
       }
@@ -5181,7 +5181,7 @@
         "section": "Hardware Shop POS — Electron Architecture & Next.js",
         "projectName": "Hardware Shop POS",
         "sourceFile": "app/lib/rag/extractor.ts",
-        "updatedAt": "2027-01-01T17:34:48.755Z",
+        "updatedAt": "2027-01-02T05:53:47.692Z",
         "content": "Verified Topic & Engineering Details: Hardware Shop POS — Electron Architecture & Next.js\nQuestion: Why did Parth choose Electron with Next.js for the Hardware Shop POS desktop application?\nAnswer: Electron allowed packaging a desktop-grade offline-first experience with OS-level hardware access (such as receipt printers and local file exports for PDF and Excel reports), while Next.js and TypeScript provided modern component design, fast UI reactivity, and clean separation of business logic.",
         "contentHash": "2f29310a432a5c0e6b3afcbcf742d70d4cfba3bdae7a7961bfcc3a72d4f8aed3"
       }
@@ -5580,7 +5580,7 @@
         "section": "Hardware Shop POS — Multi-Tier Pricing Architecture",
         "projectName": "Hardware Shop POS",
         "sourceFile": "app/lib/rag/extractor.ts",
-        "updatedAt": "2027-01-01T17:34:48.755Z",
+        "updatedAt": "2027-01-02T05:53:47.692Z",
         "content": "Verified Topic & Engineering Details: Hardware Shop POS — Multi-Tier Pricing Architecture\nQuestion: How does the multi-tier pricing system (Regular, Electrician, Plumber) work in the Hardware Shop POS database?\nAnswer: The PostgreSQL database schema models products with category-specific discount structures and tier-based price columns. During checkout, the customer's tier profile automatically applies the appropriate unit margin and tax calculations via Prisma queries, preventing manual cashier pricing errors.",
         "contentHash": "2766d0601202d1b300991cba247cdfc19521575ed63cb7406b47f843af4eb4a8"
       }
@@ -5978,7 +5978,7 @@
         "category": "achievements",
         "section": "Achievements — Indian Patent: Touchless Mouse & Gesture Recognition",
         "sourceFile": "app/lib/rag/extractor.ts",
-        "updatedAt": "2027-01-01T17:34:48.755Z",
+        "updatedAt": "2027-01-02T05:53:47.692Z",
         "content": "Verified Topic & Engineering Details: Achievements — Indian Patent: Touchless Mouse & Gesture Recognition\nQuestion: How does the touchless gesture recognition mouse patent work technically?\nAnswer: The system uses a wearable finger band equipped with a high-resolution motion sensor to capture hand and finger movements in three-dimensional space. The collected sensor data is processed by an AI-driven gesture recognition algorithm that identifies gestures and converts them into cursor movements and control commands. These commands are transmitted to digital systems to perform actions without physical contact with traditional input devices. The system can also adapt to individual interaction patterns using machine learning, improving accessibility, particularly for people with mobility impairments. Published Indian Patent titled 'A Method for Operating a Touchless Mouse Using Gesture Recognition to Enhance User Interaction and Improve Accessibility'.",
         "contentHash": "06d8088b112e4ba20aea1504d49bc0d68b49394e2e3f191a9c78e5c6bf759ed5"
       }
@@ -6377,7 +6377,7 @@
         "section": "QuizLab — Quiz Generation & Answer Validation",
         "projectName": "QuizLab",
         "sourceFile": "app/lib/rag/extractor.ts",
-        "updatedAt": "2027-01-01T17:34:48.755Z",
+        "updatedAt": "2027-01-02T05:53:47.692Z",
         "content": "Verified Topic & Engineering Details: QuizLab — Quiz Generation & Answer Validation\nQuestion: How does QuizLab handle quiz generation and answer validation?\nAnswer: Quiz generation happens through a serverless API route that sends prompt-engineered requests to GroqAI. When a user submits their answers, validation is performed on the server side to calculate scores, check accuracy, and store the attempt history in PostgreSQL via Prisma.",
         "contentHash": "aa1066322de9668f565a6a8fe84e7937d4db615a9d561b76a533557bfcb2bff0"
       }
@@ -6776,7 +6776,7 @@
         "section": "QuizLab — GroqAI API Integration & Challenges",
         "projectName": "QuizLab",
         "sourceFile": "app/lib/rag/extractor.ts",
-        "updatedAt": "2027-01-01T17:34:48.755Z",
+        "updatedAt": "2027-01-02T05:53:47.692Z",
         "content": "Verified Topic & Engineering Details: QuizLab — GroqAI API Integration & Challenges\nQuestion: What specific challenges did Parth encounter while integrating the GroqAI API, and how did he resolve them?\nAnswer: The main challenge was ensuring predictable, structured JSON outputs for quizzes with varying difficulty and question counts, as LLMs can sometimes return conversational filler. Parth solved this by implementing strict system prompts, JSON mode enforcement, and a Zod schema validation layer on the backend. Additionally, he handled Groq rate limits by caching frequently requested topic quizzes in PostgreSQL using Prisma ORM.",
         "contentHash": "602249e7dd798348e3c5d2aac9e7f19f59408dfe96fd5d49406934c3295f8478"
       }
@@ -7175,7 +7175,7 @@
         "section": "QuizLab — NextAuth Authentication Flow",
         "projectName": "QuizLab",
         "sourceFile": "app/lib/rag/extractor.ts",
-        "updatedAt": "2027-01-01T17:34:48.755Z",
+        "updatedAt": "2027-01-02T05:53:47.692Z",
         "content": "Verified Topic & Engineering Details: QuizLab — NextAuth Authentication Flow\nQuestion: Can you describe the authentication flow Parth implemented with NextAuth in QuizLab?\nAnswer: NextAuth was configured with Google OAuth to enable secure sign-in through Google accounts. It manages user authentication and sessions using secure HTTP-only cookies. The Prisma Adapter integrates with PostgreSQL to store user profiles and linked Google accounts, ensuring authenticated access to saved quiz history and progress tracking.",
         "contentHash": "493dc0f5d4894209712407e4a94873fbbe311ebefcd0d26ff5c5f6a1dc1a1aaa"
       }
@@ -7574,7 +7574,7 @@
         "section": "Experience — Shakktii AI CI/CD & Debugging Workflow",
         "projectName": "MockMingle",
         "sourceFile": "app/lib/rag/extractor.ts",
-        "updatedAt": "2027-01-01T17:34:48.755Z",
+        "updatedAt": "2027-01-02T05:53:47.692Z",
         "content": "Verified Topic & Engineering Details: Experience — Shakktii AI CI/CD & Debugging Workflow\nQuestion: What did the team's CI/CD and debugging workflow look like to reduce debugging time by 30% at Shakktii AI?\nAnswer: Automated linting, type-checking, and unit testing were established using GitHub Actions before PR merges. Combined with Postman API collections and structured logging, bugs were caught in PR reviews rather than staging environments, cutting debugging cycles by 30%.",
         "contentHash": "4062350bbce1342d238a502610dd46401d8c95c9962f178e8a796a7d5619920d"
       }
@@ -7973,7 +7973,7 @@
         "section": "Experience — Shakktii AI API Latency Reduction (25%)",
         "projectName": "MockMingle",
         "sourceFile": "app/lib/rag/extractor.ts",
-        "updatedAt": "2027-01-01T17:34:48.755Z",
+        "updatedAt": "2027-01-02T05:53:47.692Z",
         "content": "Verified Topic & Engineering Details: Experience — Shakktii AI API Latency Reduction (25%)\nQuestion: How did Parth achieve a 25% reduction in API response latency at Shakktii AI?\nAnswer: Slow API endpoints were profiled to identify redundant MongoDB queries and unnecessarily large response payloads. Query performance was improved through proper indexing, optimized database queries, and response payload pruning. These optimizations helped reduce average API response latency by 25%.",
         "contentHash": "4107cffab4c798cf50ed8bce696206f6970fe06564855bfda8cc8172b75df5b3"
       }
@@ -8372,7 +8372,7 @@
         "section": "Experience — Shakktii AI Prompt Engineering for MockMingle",
         "projectName": "MockMingle",
         "sourceFile": "app/lib/rag/extractor.ts",
-        "updatedAt": "2027-01-01T17:34:48.755Z",
+        "updatedAt": "2027-01-02T05:53:47.692Z",
         "content": "Verified Topic & Engineering Details: Experience — Shakktii AI Prompt Engineering for MockMingle\nQuestion: How did Parth refine AI prompts for MockMingle's interview feedback at Shakktii AI?\nAnswer: Early prompts produced generic advice. Parth introduced few-shot examples and rubric-based evaluation criteria (clarity, technical accuracy, confidence) in the prompt template, ensuring candidates received consistent, actionable, and structured interview feedback.",
         "contentHash": "3b7fbf5f4bc655fcd9cc70d462daf016bccd64374fea240ab6f019cf8a87c0aa"
       }
@@ -8770,7 +8770,7 @@
         "category": "achievements",
         "section": "Achievements — Visualathon Silver Medal: IRCTC Redesign",
         "sourceFile": "app/lib/rag/extractor.ts",
-        "updatedAt": "2027-01-01T17:34:48.755Z",
+        "updatedAt": "2027-01-02T05:53:47.692Z",
         "content": "Verified Topic & Engineering Details: Achievements — Visualathon Silver Medal: IRCTC Redesign\nQuestion: What UX and accessibility improvements did Parth make in his IRCTC train booking redesign that won the Silver Medal at Visualathon?\nAnswer: The redesign focused on improving accessibility and simplifying the train booking experience. It introduced color-coded train categories, including Intercity, Superfast, and Rajdhani Express, making train types easier to identify. Other improvements included expanding abbreviations into full-form labels, providing a step-by-step booking process, and simplifying navigation for users of all age groups. The design also incorporated live train tracking, one-tap payments, instant refunds, and multi-factor authentication to make the booking experience more convenient, accessible, and secure. Awarded the Silver Medal at Visualathon.",
         "contentHash": "80b7534a034699e1d004651777a5232471122da14e7a6ca6ca1f4cd6d87cfdee"
       }
@@ -9168,7 +9168,7 @@
         "category": "skills",
         "section": "Skills: AI & APIs",
         "sourceFile": "app/lib/data.ts",
-        "updatedAt": "2027-01-01T17:34:48.755Z",
+        "updatedAt": "2027-01-02T05:53:47.692Z",
         "content": "Technical Skills - AI & APIs:\nParth Patel is proficient in the following ai & apis technologies and tools:\nOpenAI API, LangChain, RAG Architecture, Prompt Engineering, GroqAI",
         "contentHash": "52c3a2b40d6a14a05efbfb995a1185ba6e40ca61c453be25d0f0c4bd216f3f16"
       }
@@ -9566,7 +9566,7 @@
         "category": "skills",
         "section": "Skills: Backend",
         "sourceFile": "app/lib/data.ts",
-        "updatedAt": "2027-01-01T17:34:48.755Z",
+        "updatedAt": "2027-01-02T05:53:47.692Z",
         "content": "Technical Skills - Backend:\nParth Patel is proficient in the following backend technologies and tools:\nNode.js, Express.js, REST API, JWT, bcrypt, NextAuth",
         "contentHash": "44617bfd61d6924df7c1891a7b2e9bf9e1aa4a725a3d341cf1ea20badfabaaea"
       }
@@ -9964,7 +9964,7 @@
         "category": "skills",
         "section": "Skills: Core Concepts",
         "sourceFile": "app/lib/data.ts",
-        "updatedAt": "2027-01-01T17:34:48.755Z",
+        "updatedAt": "2027-01-02T05:53:47.692Z",
         "content": "Technical Skills - Core Concepts:\nParth Patel is proficient in the following core concepts technologies and tools:\nFull Stack Development, REST Architecture, DBMS, Agile Development, Debugging",
         "contentHash": "2845eb3ac67d679928b13cf45d63c5c498f3e9da268b28f722f976fc23af6ea4"
       }
@@ -10362,7 +10362,7 @@
         "category": "skills",
         "section": "Skills: Databases",
         "sourceFile": "app/lib/data.ts",
-        "updatedAt": "2027-01-01T17:34:48.755Z",
+        "updatedAt": "2027-01-02T05:53:47.692Z",
         "content": "Technical Skills - Databases:\nParth Patel is proficient in the following databases technologies and tools:\nMongoDB, PostgreSQL, MySQL, Prisma ORM",
         "contentHash": "946bf181bde95e9833a0eee7097347a970c41ef1a36fd6afcda50be86a864afb"
       }
@@ -10760,7 +10760,7 @@
         "category": "skills",
         "section": "Skills: Frontend",
         "sourceFile": "app/lib/data.ts",
-        "updatedAt": "2027-01-01T17:34:48.755Z",
+        "updatedAt": "2027-01-02T05:53:47.692Z",
         "content": "Technical Skills - Frontend:\nParth Patel is proficient in the following frontend technologies and tools:\nReact.js, Next.js, HTML, CSS, Tailwind CSS, shadcn/ui",
         "contentHash": "ead7389eb0995860f1ed05fdadf5c80bc02c9171a693247cf3227b82f141e8f8"
       }
@@ -11158,7 +11158,7 @@
         "category": "skills",
         "section": "Skills: Programming Languages",
         "sourceFile": "app/lib/data.ts",
-        "updatedAt": "2027-01-01T17:34:48.755Z",
+        "updatedAt": "2027-01-02T05:53:47.692Z",
         "content": "Technical Skills - Programming Languages:\nParth Patel is proficient in the following programming languages technologies and tools:\nJavaScript, TypeScript, Python, Java, C, C++",
         "contentHash": "f849507648a95cad13427e52bd676f16ccb5a8082e334631535f3b7d7428a358"
       }
@@ -11556,7 +11556,7 @@
         "category": "skills",
         "section": "Skills: Tools & DevOps",
         "sourceFile": "app/lib/data.ts",
-        "updatedAt": "2027-01-01T17:34:48.755Z",
+        "updatedAt": "2027-01-02T05:53:47.692Z",
         "content": "Technical Skills - Tools & DevOps:\nParth Patel is proficient in the following tools & devops technologies and tools:\nGit, GitHub, Postman, VS Code, Firebase, Vercel, Render, Docker, Linux CLI, CI/CD",
         "contentHash": "e3de062421327faf74091b48b9db24422b71935b7eca78f33fbcd64c77bc59b6"
       }
@@ -11955,7 +11955,7 @@
         "section": "Resume: Profile & Objective",
         "sourceFile": "public/Parth_Patel_Resume.pdf",
         "url": "/Parth_Patel_Resume.pdf",
-        "updatedAt": "2027-01-01T17:34:48.755Z",
+        "updatedAt": "2027-01-02T05:53:47.692Z",
         "content": "From Parth Patel's Resume:\nSection: Profile & Objective\n\nSoftware Engineer with hands-on experience developing full-stack and AI-integrated applications. Skilled in\nJavaScript, TypeScript, Python, and Java, with experience in REST API development, database management,\nand integrating AI capabilities into applications. Completed a 6-month internship at Shakktii AI, contributing to\nreal-world software solutions. Focused on clean code, problem-solving, and building scalable applications.",
         "contentHash": "f7a66a89aa7ec1a578c1cdc3ade46aafeefe1086bf3428f451e4fe6ad3e59ddc"
       }
@@ -12354,9 +12354,9 @@
         "section": "Resume: Achievements & Patents",
         "sourceFile": "public/Parth_Patel_Resume.pdf",
         "url": "/Parth_Patel_Resume.pdf",
-        "updatedAt": "2027-01-01T17:34:48.755Z",
-        "content": "From Parth Patel's Resume:\nSection: Achievements & Patents\n\n•Patent Published: “A Method for Operating aTouchless MouseUsing Gesture Recognition to Enhance\nUser Interaction and Improve Accessibility” (Publication No: IN202621028942 A1).\n•SecuredSilver Medalin Visualathon forredesigning the IRCTC Interfacewith improved user\nexperience, usability, and color-coded train categorization.\n•Volunteered as Marketing Member forRIDE (Research, Innovation, Design, Entrepreneurship), an\nevent at MIT-WPU, supporting outreach and promotion activities.",
-        "contentHash": "4245a0a9e0449e8451c68b1909bf36cc21aa0a1569e54e3ab2ffbce99098a64c"
+        "updatedAt": "2027-01-02T05:53:47.692Z",
+        "content": "From Parth Patel's Resume:\nSection: Achievements & Patents\n\n•Patent Published: “A Method for Operating aTouchless MouseUsing Gesture Recognition to Enhance\nUser Interaction and Improve Accessibility” (Publication No: IN202621028942 A1).\n•SecuredSilver Medalin Visualathon forredesigning the IRCTC Interfacewith improved user\nexperience, usability, and color-coded train categorization.\n•\nVolunteered as Marketing Member forRIDE (Research, Innovation, Design, Entrepreneurship), an\nevent at MIT-WPU, supporting outreach and promotion activities.",
+        "contentHash": "571ae8406cb5d6f4eb16d41881636772ad7896ac3c81cc686889ad48dc20729f"
       }
     },
     {
@@ -12753,7 +12753,7 @@
         "section": "Resume: Education",
         "sourceFile": "public/Parth_Patel_Resume.pdf",
         "url": "/Parth_Patel_Resume.pdf",
-        "updatedAt": "2027-01-01T17:34:48.755Z",
+        "updatedAt": "2027-01-02T05:53:47.692Z",
         "content": "From Parth Patel's Resume:\nSection: Education\n\nBachelor of Technology (B.Tech) in Computer EngineeringAug 2023 – Jul 2026\nMIT-WPU PuneCGPA: 7.12",
         "contentHash": "5722d879e1cc90eaf833d24f7d80c237c0e0fd710251d229c28c87a6c62e74fe"
       }
@@ -13152,7 +13152,7 @@
         "section": "Resume: Experience",
         "sourceFile": "public/Parth_Patel_Resume.pdf",
         "url": "/Parth_Patel_Resume.pdf",
-        "updatedAt": "2027-01-01T17:34:48.755Z",
+        "updatedAt": "2027-01-02T05:53:47.692Z",
         "content": "From Parth Patel's Resume:\nSection: Experience\n\nFull Stack Developer InternJan 2026 – June 2026\nShakktii AI, Pune\n•Contributed to the development of MockMingle, an AI-powered EdTech platform serving 500+ users.\n•Enhanced frontend components for resume creation and AI-powered mock interview features.\n•Worked on backend API functionalities, REST API testing, and AI prompt refinement to improve the relevance\nand consistency of generated interview questions and feedback.",
         "contentHash": "72ec9b46f1d5a35800abb05462e8a48676e8783bb97151628de9f1d6b149b0f7"
       }
@@ -13552,9 +13552,9 @@
         "projectName": "Hardware Shop POS",
         "sourceFile": "public/Parth_Patel_Resume.pdf",
         "url": "/Parth_Patel_Resume.pdf",
-        "updatedAt": "2027-01-01T17:34:48.755Z",
-        "content": "From Parth Patel's Resume:\nSection: Hardware Shop Management System (POS)\n\nHardware Shop Management SystemElectron, Next.js, TypeScript, PostgreSQL\n•\nBuilt a full-stack desktop POS application using Electron and Next.js with a complete inventory, billing, and\nsupplier management system for a hardware shop.\n•Implemented multi-tier pricing for Regular, Electrician, and Plumber customer types with credit management\nand partial payment tracking.\n•Designed relational database schema using Prisma ORM and PostgreSQL with optimized indexes for inventory\ntransactions and payment history.\n•Created a reporting and analytics dashboard with sales, profit margin, and top-product visualizations using\nRecharts, with PDF and Excel export support.",
-        "contentHash": "17b497d4d7593ba2d1a86fce1cc95940d113c43c9fac5444c595bd985abd58c2"
+        "updatedAt": "2027-01-02T05:53:47.692Z",
+        "content": "From Parth Patel's Resume:\nSection: Hardware Shop Management System (POS)\n\nHardware Shop Management SystemElectron, Next.js, TypeScript, PostgreSQL\n•\nBuilt a full-stack desktop POS application using Electron and Next.js with a complete inventory, billing, and\nsupplier management system for a hardware shop.\n•\nImplemented multi-tier pricing for Regular, Electrician, and Plumber customer types with credit management\nand partial payment tracking.\n•\nDesigned relational database schema using Prisma ORM and PostgreSQL with optimized indexes for inventory\ntransactions and payment history.\n•\nCreated a reporting and analytics dashboard with sales, profit margin, and top-product visualizations using\nRecharts, with PDF and Excel export support.",
+        "contentHash": "9334d54702ad8282f680b3cdaf32969356e0e832df4df350e7a40b3bb74d0cca"
       }
     },
     {
@@ -13952,7 +13952,7 @@
         "projectName": "QuizLab",
         "sourceFile": "public/Parth_Patel_Resume.pdf",
         "url": "/Parth_Patel_Resume.pdf",
-        "updatedAt": "2027-01-01T17:34:48.755Z",
+        "updatedAt": "2027-01-02T05:53:47.692Z",
         "content": "From Parth Patel's Resume:\nSection: AI Quiz Generation Website (QuizLab)\n\nAI Quiz Generation WebsiteGroqAI, TypeScript, Node.js, Next.js\nhttps://quizlab.vercel.app\n•Developed an AI-powered quiz application that generates topic-based quizzes using Groq API.\n•Implemented multiple quiz formats, including MCQs, Fill in the Blanks, and KBC-style quizzes with lifelines,\nsupporting quiz generation in multiple languages.\n•Integrated REST APIs, NextAuth authentication, Prisma ORM, and PostgreSQL for quiz management and\nreliable data handling.\n•Crafted a responsive user interface using Tailwind CSS and shadcn/ui, and deployed the application on Vercel.",
         "contentHash": "66fa21d3c601cb7195a5cf9df9ff4ab0706bef859fee138325af755388a18413"
       }
@@ -14351,7 +14351,7 @@
         "section": "Resume: Technical Skills Matrix",
         "sourceFile": "public/Parth_Patel_Resume.pdf",
         "url": "/Parth_Patel_Resume.pdf",
-        "updatedAt": "2027-01-01T17:34:48.755Z",
+        "updatedAt": "2027-01-02T05:53:47.692Z",
         "content": "From Parth Patel's Resume:\nSection: Technical Skills Matrix\n\nProgrammingJavaScript, TypeScript, Python, Java, C, C++\nFrontendReact.js, Next.js, Electron, Capacitor, HTML, CSS, Tailwind CSS, shadcn/ui\nBackendNode.js, Express.js, RESTful APIs, JWT Authentication, NextAuth\nDatabasesMongoDB, PostgreSQL, MySQL, Prisma ORM\nAI & APIsOpenAI, GroqAI, LangChain, RAG architecture, Prompt Engineering, AI API Integration\nTools & TechGit, GitHub, Postman, VS Code, Firebase, Vercel, Docker, Linux CLI, CI/CD\nConceptsDSA, OOP, REST Architecture, DBMS, Agile Development, Debugging, LLM Fundamentals",
         "contentHash": "ab3932d4e1b8f14f666f3ea780f81aed694bd7dcfe9bd667cfb8b3f867006b13"
       }
